@@ -3,9 +3,12 @@ FROM heroku/heroku:$STACK_VERSION
 
 ENV DEBIAN_FRONTEND noninteractive
 
-RUN apt-get update \
+# apt.postgresql.org no longer publishes focal-pgdg, which breaks apt-get update
+RUN sed -i '/apt.postgresql.org/d' /etc/apt/sources.list \
+  && apt-get update \
   && apt-get install -y \
     build-essential \
+    cmake \
     libtool \
     wget \
     python3-pip \
@@ -75,16 +78,20 @@ RUN wget ${SPNG_URL}/v${SPNG_VERSION}.tar.gz \
   && ninja \
   && ninja install
 
-ARG DE265_VERSION=1.0.12
+ARG DE265_VERSION=1.1.3
 ARG DE265_URL=https://github.com/strukturag/libde265/releases/download
 
 RUN wget ${DE265_URL}/v${DE265_VERSION}/libde265-${DE265_VERSION}.tar.gz \
   && tar xf libde265-${DE265_VERSION}.tar.gz \
   && cd libde265-${DE265_VERSION} \
-  && ./autogen.sh \
-  && ./configure --prefix=$PREFIX \
-  && make V=0 \
-  && make install
+  && cmake -S . -B build \
+    -DCMAKE_INSTALL_PREFIX=$PREFIX \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DENABLE_DECODER=OFF \
+    -DENABLE_SDL=OFF \
+  && cmake --build build -j$(nproc) \
+  && cmake --install build
 
 ARG HEIF_VERSION=1.10.0
 ARG HEIF_URL=https://github.com/strukturag/libheif/releases/download

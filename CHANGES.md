@@ -3,6 +3,12 @@
 References to "John" are referring to [John Cupitt](https://github.com/jcupitt), author and maintainer of the libvips
 library.
 
+## December 12, 2026
+
+The heroku-20 build now ships libde265 1.1.3 instead of 1.0.12. 1.0.12 can write past a heap allocation while
+decoding a crafted HEIC/HEVC file, which crashes the process. Only the libde265 files in `build/heroku-20.tar.gz`
+changed; libvips, libheif and the other libraries are unchanged.
+
 ## September 19, 2023
 
 A [long-time bug](https://github.com/brandoncc/heroku-buildpack-vips/issues/3) in the `bin/compile` script was
