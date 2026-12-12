@@ -3,6 +3,11 @@
 References to "John" are referring to [John Cupitt](https://github.com/jcupitt), author and maintainer of the libvips
 library.
 
+## December 12, 2026
+
+The heroku-20 build now ships libheif 1.23.7 instead of 1.10.0. libheif 1.10.0 crashes with a divide-by-zero
+(SIGFPE) when opening HEIF files with crafted clean-aperture (`clap`) boxes. libheif is now built with CMake.
+
 ## September 19, 2023
 
 A [long-time bug](https://github.com/brandoncc/heroku-buildpack-vips/issues/3) in the `bin/compile` script was

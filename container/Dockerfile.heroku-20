@@ -6,6 +6,8 @@ ENV DEBIAN_FRONTEND noninteractive
 RUN apt-get update \
   && apt-get install -y \
     build-essential \
+    cmake \
+    g++-10 \
     libtool \
     wget \
     python3-pip \
@@ -86,15 +88,27 @@ RUN wget ${DE265_URL}/v${DE265_VERSION}/libde265-${DE265_VERSION}.tar.gz \
   && make V=0 \
   && make install
 
-ARG HEIF_VERSION=1.10.0
+# libheif before 1.15.2 can divide by zero on crafted clean-aperture
+# (clap) boxes; keep this on a current security release
+ARG HEIF_VERSION=1.23.7
 ARG HEIF_URL=https://github.com/strukturag/libheif/releases/download
 
 RUN wget ${HEIF_URL}/v${HEIF_VERSION}/libheif-${HEIF_VERSION}.tar.gz \
   && tar xf libheif-${HEIF_VERSION}.tar.gz \
   && cd libheif-${HEIF_VERSION} \
-  && ./configure --prefix=$PREFIX --disable-examples --disable-go --disable-gdk-pixbuf \
-  && make V=0 \
-  && make install
+  && cmake -S . -B build \
+    -DCMAKE_INSTALL_PREFIX=$PREFIX \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_CXX_COMPILER=g++-10 \
+    -DENABLE_PLUGIN_LOADING=OFF \
+    -DWITH_LIBSHARPYUV=OFF \
+    -DWITH_EXAMPLES=OFF \
+    -DWITH_GDK_PIXBUF=OFF \
+    -DBUILD_TESTING=OFF \
+    -DBUILD_DOCUMENTATION=OFF \
+  && cmake --build build -j$(nproc) \
+  && cmake --install build
 
 ARG VIPS_VERSION=8.14.3
 ARG VIPS_URL=https://github.com/libvips/libvips/archive/refs/tags
