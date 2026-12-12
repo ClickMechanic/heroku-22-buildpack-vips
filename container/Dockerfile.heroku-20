@@ -3,7 +3,9 @@ FROM heroku/heroku:$STACK_VERSION
 
 ENV DEBIAN_FRONTEND noninteractive
 
-RUN apt-get update \
+# apt.postgresql.org no longer publishes focal, so drop it from the base image
+RUN sed -i '/apt\.postgresql\.org/d' /etc/apt/sources.list \
+  && apt-get update \
   && apt-get install -y \
     build-essential \
     libtool \
@@ -142,5 +144,6 @@ RUN cd $PREFIX \
 # correctly 
 # we need ruby-dev to install ruby-ffi
 RUN apt-get install -y ruby-dev
-RUN gem install ruby-vips
+# ffi 1.17 and later need ruby 3, heroku-20 ships ruby 2.7
+RUN gem install ffi -v 1.16.3 && gem install ruby-vips
 RUN ruby -e 'require "vips"; puts "ruby-vips: libvips #{Vips::LIBRARY_VERSION}"'
