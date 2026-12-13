@@ -65,7 +65,23 @@ RUN wget ${SPNG_URL}/v${SPNG_VERSION}.tar.gz \
   && ninja \
   && ninja install
 
-ARG VIPS_VERSION=8.14.3
+# libvips uses libarchive for dzsave, and the heroku stack does not ship it
+ARG ARCHIVE_VERSION=3.7.9
+ARG ARCHIVE_URL=https://github.com/libarchive/libarchive/releases/download
+
+RUN wget ${ARCHIVE_URL}/v${ARCHIVE_VERSION}/libarchive-${ARCHIVE_VERSION}.tar.gz \
+  && tar xf libarchive-${ARCHIVE_VERSION}.tar.gz \
+  && cd libarchive-${ARCHIVE_VERSION} \
+  && ./configure --prefix=${PREFIX} --libdir=${PREFIX}/lib \
+    --disable-static --disable-bsdtar --disable-bsdcat --disable-bsdcpio \
+    --disable-bsdunzip --disable-acl --disable-xattr \
+    --without-bz2lib --without-libb2 --without-iconv --without-lz4 \
+    --without-zstd --without-lzma --without-cng --without-openssl \
+    --without-xml2 --without-expat \
+  && make -j$(nproc) \
+  && make install
+
+ARG VIPS_VERSION=8.18.8
 ARG VIPS_URL=https://github.com/libvips/libvips/archive/refs/tags
 
 RUN wget ${VIPS_URL}/v${VIPS_VERSION}/v${VIPS_VERSION}.tar.gz \
@@ -82,7 +98,7 @@ RUN wget ${VIPS_URL}/v${VIPS_VERSION}/v${VIPS_VERSION}.tar.gz \
     # modules cause issues with loading heif files in ruby-vips \
 	  -Dmodules=disabled \
     # allows omitting gobject-introspection library \
-	  -Dintrospection=false \
+	  -Dintrospection=disabled \
 	&& cd build \
 	&& meson compile \
 	&& meson install
