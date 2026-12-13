@@ -3,6 +3,11 @@
 References to "John" are referring to [John Cupitt](https://github.com/jcupitt), author and maintainer of the libvips
 library.
 
+## December 13, 2026
+
+- Update heroku-20 and heroku-22 builds to libvips 8.18.2. Earlier versions crash while saving JPEG, WebP, PNG or
+  HEIF with metadata when an image carries an `exif-ifdN-*` field whose directory index is out of range.
+
 ## September 19, 2023
 
 A [long-time bug](https://github.com/brandoncc/heroku-buildpack-vips/issues/3) in the `bin/compile` script was

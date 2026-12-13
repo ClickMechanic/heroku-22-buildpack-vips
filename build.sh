@@ -10,6 +10,8 @@ rm -rf ./build/*.tar.gz
 mkdir -p ./build/configurations
 rm -rf ./build/configurations/*.log
 
+VIPS_VERSION=${VIPS_VERSION:-8.18.2}
+
 STACK_VERSIONS=(20 22)
 
 for stack_version in "${STACK_VERSIONS[@]}"; do
