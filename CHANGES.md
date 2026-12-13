@@ -3,6 +3,12 @@
 References to "John" are referring to [John Cupitt](https://github.com/jcupitt), author and maintainer of the libvips
 library.
 
+## December 13, 2026
+
+The heroku-20 build now uses libheif 1.23.7 (was 1.10.0). Older libheif decoded every coded picture inside a HEIF
+image item before returning one frame, so a small crafted upload could keep a worker busy for seconds or longer.
+libheif 1.23.7 refuses image items with more than eight coded pictures.
+
 ## September 19, 2023
 
 A [long-time bug](https://github.com/brandoncc/heroku-buildpack-vips/issues/3) in the `bin/compile` script was
