@@ -3,6 +3,12 @@
 References to "John" are referring to [John Cupitt](https://github.com/jcupitt), author and maintainer of the libvips
 library.
 
+## December 13, 2026
+
+The heroku-20 archive now ships libheif 1.23.7 instead of 1.10.0. libheif 1.10.0 crashes the process with a stack
+overflow when a HEIF file contains derived images (identity, overlay or grid) that reference each other. Only
+`lib/libheif*`, the libheif headers and `lib/cmake/libheif` changed in the archive.
+
 ## September 19, 2023
 
 A [long-time bug](https://github.com/brandoncc/heroku-buildpack-vips/issues/3) in the `bin/compile` script was

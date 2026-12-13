@@ -86,14 +86,37 @@ RUN wget ${DE265_URL}/v${DE265_VERSION}/libde265-${DE265_VERSION}.tar.gz \
   && make V=0 \
   && make install
 
-ARG HEIF_VERSION=1.10.0
+# libheif before 1.23.7 recurses without a cycle check when decoding
+# derived images (iden, iovl, grid), so a crafted HEIF crashes the process.
+# It needs C++20, which the focal default g++ 9 cannot build.
+ARG HEIF_VERSION=1.23.7
 ARG HEIF_URL=https://github.com/strukturag/libheif/releases/download
+
+RUN apt-get install -y cmake g++-10
 
 RUN wget ${HEIF_URL}/v${HEIF_VERSION}/libheif-${HEIF_VERSION}.tar.gz \
   && tar xf libheif-${HEIF_VERSION}.tar.gz \
   && cd libheif-${HEIF_VERSION} \
-  && ./configure --prefix=$PREFIX --disable-examples --disable-go --disable-gdk-pixbuf \
-  && make V=0 \
+  && mkdir build \
+  && cd build \
+  && cmake .. \
+    -DCMAKE_C_COMPILER=gcc-10 \
+    -DCMAKE_CXX_COMPILER=g++-10 \
+    -DCMAKE_INSTALL_PREFIX=$PREFIX \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DENABLE_PLUGIN_LOADING=OFF \
+    -DWITH_EXAMPLES=OFF \
+    -DWITH_GDK_PIXBUF=OFF \
+    -DBUILD_TESTING=OFF \
+    -DWITH_LIBDE265=ON \
+    -DWITH_X265=OFF \
+    -DWITH_X264=OFF \
+    -DWITH_OpenH264_DECODER=OFF \
+    -DWITH_AOM_DECODER=OFF \
+    -DWITH_AOM_ENCODER=OFF \
+    -DWITH_LIBSHARPYUV=OFF \
+  && make \
   && make install
 
 ARG VIPS_VERSION=8.14.3
