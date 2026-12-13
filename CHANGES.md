@@ -3,6 +3,12 @@
 References to "John" are referring to [John Cupitt](https://github.com/jcupitt), author and maintainer of the libvips
 library.
 
+## December 13, 2026
+
+The heroku-20 build now ships libheif 1.23.7 instead of 1.10.0. Older libheif applied every rotation, mirror and
+clean-aperture association listed on an image, so a crafted HEIF could make a single decode transform the full image
+hundreds of times. 1.23.7 rejects more than one of these per image.
+
 ## September 19, 2023
 
 A [long-time bug](https://github.com/brandoncc/heroku-buildpack-vips/issues/3) in the `bin/compile` script was
