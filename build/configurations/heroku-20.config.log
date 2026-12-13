@@ -1,42 +1,39 @@
 $ vips --vips-version
-libvips 8.14.5
+libvips 8.18.2
 
 $ vips --vips-config
 enable debug: false
 enable deprecated: true
 enable modules: false
-enable cplusplus: true
+enable C++ binding: true
 enable RAD load/save: false
-enable Analyze7 load/save: false
+enable Analyze7 load: false
 enable PPM load/save: true
 enable GIF load: true
-use fftw for FFTs: true
-accelerate loops with ORC: true
-ICC profile support with lcms: true
-zlib: true
+FFTs with fftw3: true
+SIMD support with orc-0.4: true
+ICC profile support with lcms2: true
+deflate compression with zlib: true
 text rendering with pangocairo: true
 font file support with fontconfig: true
 EXIF metadata support with libexif: true
 JPEG load/save with libjpeg: true
+UHDR load/save with libuhdr: false
 JXL load/save with libjxl: false (dynamic module: false)
 JPEG2000 load/save with OpenJPEG: false
-PNG load/save with libspng: true
-PNG load/save with libpng: false
-selected quantisation package: imagequant
-TIFF load/save with libtiff: true
-image pyramid save with libgsf: true
+PNG load/save with libpng: true
+image quantisation with imagequant: true
+TIFF load/save with libtiff-4: true
+image pyramid save with libarchive: false
 HEIC/AVIF load/save with libheif: true (dynamic module: false)
 WebP load/save with libwebp: true
-PDF load with PDFium: false
 PDF load with poppler-glib: true (dynamic module: false)
-SVG load with librsvg: true
+SVG load with librsvg-2.0: true
 EXR load with OpenEXR: true
-OpenSlide load: false (dynamic module: false)
-Matlab load with libmatio: false
-NIfTI load/save with niftiio: false
+WSI load with OpenSlide: false (dynamic module: false)
+Matlab load with Matio: false
+NIfTI load/save with libnifti: false
 FITS load/save with cfitsio: false
 GIF save with cgif: true
-selected Magick package: none (dynamic module: false)
-Magick API version: none
-Magick load: false
-Magick save: false
+RAW load with libraw: false
+Magick load/save with MagickCore: false (dynamic module: false)
