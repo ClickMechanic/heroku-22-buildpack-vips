@@ -3,6 +3,12 @@
 References to "John" are referring to [John Cupitt](https://github.com/jcupitt), author and maintainer of the libvips
 library.
 
+## December 13, 2026
+
+The heroku-20 build now vendors libheif 1.23.7 instead of 1.10.0. libheif before 1.18.0 could write past the image
+buffer when decoding a HEIF overlay image with very large offsets, crashing the process. libheif 1.18+ builds with
+CMake and 1.20+ needs C++20, so the heroku-20 Dockerfile now installs `cmake` and `g++-10`.
+
 ## September 19, 2023
 
 A [long-time bug](https://github.com/brandoncc/heroku-buildpack-vips/issues/3) in the `bin/compile` script was
